@@ -1,0 +1,149 @@
+{
+  "machine": {
+    "cpu": "Apple M5",
+    "cores": 10,
+    "memGB": 16,
+    "os": "Darwin 27.0.0",
+    "node": "v26.12.1",
+    "loadavg": [
+      3.18,
+      5.45,
+      6.38
+    ],
+    "date": "2026-12-16T05:05:08.954Z"
+  },
+  "partitionAt": 2000,
+  "healAt": 7000,
+  "ops": 5085,
+  "byCode": {
+    "UNAVAILABLE": 365
+  },
+  "check": {
+    "ok": true,
+    "keys": 10,
+    "ms": 15.316749999999956
+  },
+  "timeline": [
+    [
+      "0-0.5 s",
+      "healthy",
+      "107 ok / 0 failed",
+      "219 ok / 0 failed"
+    ],
+    [
+      "0.5-1 s",
+      "healthy",
+      "94 ok / 0 failed",
+      "195 ok / 0 failed"
+    ],
+    [
+      "1-1.5 s",
+      "healthy",
+      "83 ok / 0 failed",
+      "157 ok / 0 failed"
+    ],
+    [
+      "1.5-2 s",
+      "healthy",
+      "107 ok / 2 failed",
+      "206 ok / 0 failed"
+    ],
+    [
+      "2-2.5 s",
+      "partitioned",
+      "0 ok / 2 failed",
+      "215 ok / 0 failed"
+    ],
+    [
+      "2.5-3 s",
+      "partitioned",
+      "0 ok / 4 failed",
+      "209 ok / 0 failed"
+    ],
+    [
+      "3-3.5 s",
+      "partitioned",
+      "0 ok / 22 failed",
+      "172 ok / 0 failed"
+    ],
+    [
+      "3.5-4 s",
+      "partitioned",
+      "0 ok / 47 failed",
+      "154 ok / 0 failed"
+    ],
+    [
+      "4-4.5 s",
+      "partitioned",
+      "0 ok / 48 failed",
+      "183 ok / 0 failed"
+    ],
+    [
+      "4.5-5 s",
+      "partitioned",
+      "0 ok / 48 failed",
+      "177 ok / 0 failed"
+    ],
+    [
+      "5-5.5 s",
+      "partitioned",
+      "0 ok / 48 failed",
+      "160 ok / 0 failed"
+    ],
+    [
+      "5.5-6 s",
+      "partitioned",
+      "0 ok / 48 failed",
+      "193 ok / 0 failed"
+    ],
+    [
+      "6-6.5 s",
+      "partitioned",
+      "0 ok / 48 failed",
+      "163 ok / 0 failed"
+    ],
+    [
+      "6.5-7 s",
+      "partitioned",
+      "0 ok / 48 failed",
+      "159 ok / 0 failed"
+    ],
+    [
+      "7-7.5 s",
+      "healed",
+      "87 ok / 0 failed",
+      "187 ok / 0 failed"
+    ],
+    [
+      "7.5-8 s",
+      "healed",
+      "102 ok / 0 failed",
+      "196 ok / 0 failed"
+    ],
+    [
+      "8-8.5 s",
+      "healed",
+      "109 ok / 0 failed",
+      "189 ok / 0 failed"
+    ],
+    [
+      "8.5-9 s",
+      "healed",
+      "96 ok / 0 failed",
+      "178 ok / 0 failed"
+    ],
+    [
+      "9-9.5 s",
+      "healed",
+      "108 ok / 0 failed",
+      "205 ok / 0 failed"
+    ],
+    [
+      "9.5-10 s",
+      "healed",
+      "103 ok / 0 failed",
+      "207 ok / 0 failed"
+    ]
+  ],
+  "convergedAfterHealMs": 3020
+}

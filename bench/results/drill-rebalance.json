@@ -1,0 +1,238 @@
+{
+  "machine": {
+    "cpu": "Apple M5",
+    "cores": 10,
+    "memGB": 16,
+    "os": "Darwin 27.0.0",
+    "node": "v26.12.1",
+    "loadavg": [
+      4.99,
+      5.32,
+      6.2
+    ],
+    "date": "2026-12-16T05:07:06.370Z"
+  },
+  "keys": 20000,
+  "reports": [
+    {
+      "from": 1,
+      "to": 2,
+      "node": "n4",
+      "streamed": {
+        "n2": {
+          "ok": true,
+          "scanned": 20010,
+          "sent": {
+            "n4": 13882
+          },
+          "id": 1
+        },
+        "n1": {
+          "ok": true,
+          "scanned": 20010,
+          "sent": {
+            "n4": 13882
+          },
+          "id": 1
+        },
+        "n3": {
+          "ok": true,
+          "scanned": 20010,
+          "sent": {
+            "n4": 13882
+          },
+          "id": 1
+        }
+      },
+      "dropped": {
+        "n2": 5109,
+        "n3": 4847,
+        "n1": 3926
+      },
+      "phaseMs": {
+        "check": 1,
+        "prepare": 27,
+        "stream": 85,
+        "reads": 21,
+        "commit": 23,
+        "cleanup": 148
+      },
+      "config": {
+        "epoch": 2,
+        "n": 3,
+        "r": 2,
+        "w": 2,
+        "vnodes": 64,
+        "nodes": [
+          {
+            "id": "n1",
+            "host": "127.0.0.1",
+            "port": 6580
+          },
+          {
+            "id": "n2",
+            "host": "127.0.0.1",
+            "port": 6581
+          },
+          {
+            "id": "n3",
+            "host": "127.0.0.1",
+            "port": 6582
+          },
+          {
+            "id": "n4",
+            "host": "127.0.0.1",
+            "port": 6583
+          }
+        ]
+      }
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "node": "n5",
+      "streamed": {
+        "n3": {
+          "ok": true,
+          "scanned": 15170,
+          "sent": {
+            "n5": 9229
+          },
+          "id": 1
+        },
+        "n4": {
+          "ok": true,
+          "scanned": 13888,
+          "sent": {
+            "n5": 8578
+          },
+          "id": 1
+        },
+        "n2": {
+          "ok": true,
+          "scanned": 14910,
+          "sent": {
+            "n5": 9916
+          },
+          "id": 1
+        },
+        "n1": {
+          "ok": true,
+          "scanned": 16092,
+          "sent": {
+            "n5": 10416
+          },
+          "id": 1
+        }
+      },
+      "dropped": {
+        "n3": 3343,
+        "n2": 3396,
+        "n1": 2508,
+        "n4": 3466
+      },
+      "phaseMs": {
+        "check": 1,
+        "prepare": 47,
+        "stream": 86,
+        "reads": 27,
+        "commit": 39,
+        "cleanup": 197
+      },
+      "config": {
+        "epoch": 3,
+        "n": 3,
+        "r": 2,
+        "w": 2,
+        "vnodes": 64,
+        "nodes": [
+          {
+            "id": "n1",
+            "host": "127.0.0.1",
+            "port": 6580
+          },
+          {
+            "id": "n2",
+            "host": "127.0.0.1",
+            "port": 6581
+          },
+          {
+            "id": "n3",
+            "host": "127.0.0.1",
+            "port": 6582
+          },
+          {
+            "id": "n4",
+            "host": "127.0.0.1",
+            "port": 6583
+          },
+          {
+            "id": "n5",
+            "host": "127.0.0.1",
+            "port": 6584
+          }
+        ]
+      }
+    }
+  ],
+  "checks": [
+    {
+      "change": "3->4",
+      "predicted": 13877,
+      "sentPerNode": {
+        "n2": 13882,
+        "n1": 13882,
+        "n3": 13882
+      },
+      "dropped": {
+        "n2": 5109,
+        "n3": 4847,
+        "n1": 3926
+      },
+      "misplaced": 0,
+      "unreadable": 0,
+      "workload": {
+        "ops": 182210,
+        "ok": 182210,
+        "failed": 0,
+        "byCode": {}
+      },
+      "check": {
+        "ok": true,
+        "keys": 10,
+        "ms": 909.0394159999996,
+        "violations": []
+      }
+    },
+    {
+      "change": "4->5",
+      "predicted": 12702,
+      "sentPerNode": {
+        "n3": 9229,
+        "n4": 8578,
+        "n2": 9916,
+        "n1": 10416
+      },
+      "dropped": {
+        "n3": 3343,
+        "n2": 3396,
+        "n1": 2508,
+        "n4": 3466
+      },
+      "misplaced": 0,
+      "unreadable": 0,
+      "workload": {
+        "ops": 178869,
+        "ok": 178869,
+        "failed": 0,
+        "byCode": {}
+      },
+      "check": {
+        "ok": true,
+        "keys": 10,
+        "ms": 815.2833750000009,
+        "violations": []
+      }
+    }
+  ]
+}

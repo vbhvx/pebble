@@ -1,0 +1,684 @@
+{
+  "machine": {
+    "cpu": "Apple M5",
+    "cores": 10,
+    "memGB": 16,
+    "os": "Darwin 27.0.0",
+    "node": "v26.12.1",
+    "loadavg": [
+      4.4,
+      5.23,
+      6.18
+    ],
+    "date": "2026-12-16T05:06:50.448Z"
+  },
+  "durationMs": 12000,
+  "results": [
+    {
+      "scenario": "atomic, no faults",
+      "mode": "atomic",
+      "r": 2,
+      "w": 2,
+      "faults": [],
+      "ops": 331875,
+      "ok": 331875,
+      "unknownWrites": 0,
+      "errors": {},
+      "check": {
+        "ok": true,
+        "keys": 10,
+        "explored": 417535,
+        "ms": 2588.863292,
+        "violations": []
+      }
+    },
+    {
+      "scenario": "atomic, kill -9 and restart",
+      "mode": "atomic",
+      "r": 2,
+      "w": 2,
+      "faults": [
+        "kill -9 n1 at 1202 ms",
+        "restart n1 at 2152 ms",
+        "kill -9 n2 at 3354 ms",
+        "restart n2 at 4354 ms",
+        "kill -9 n3 at 5557 ms",
+        "restart n3 at 6557 ms",
+        "kill -9 n1 at 7760 ms",
+        "restart n1 at 8760 ms",
+        "kill -9 n2 at 9963 ms",
+        "restart n2 at 10963 ms"
+      ],
+      "ops": 303287,
+      "ok": 302797,
+      "unknownWrites": 238,
+      "errors": {
+        "UNAVAILABLE": 490
+      },
+      "check": {
+        "ok": true,
+        "keys": 10,
+        "explored": 363531,
+        "ms": 2123.4552919999987,
+        "violations": []
+      }
+    },
+    {
+      "scenario": "atomic, partitions",
+      "mode": "atomic",
+      "r": 2,
+      "w": 2,
+      "faults": [
+        "partition {n1} | rest at 700 ms",
+        "heal at 2720 ms",
+        "partition {n2} | rest at 3419 ms",
+        "heal at 5443 ms",
+        "partition {n3} | rest at 6142 ms",
+        "heal at 8164 ms",
+        "partition {n1} | rest at 8864 ms",
+        "heal at 10885 ms"
+      ],
+      "ops": 304629,
+      "ok": 304189,
+      "unknownWrites": 213,
+      "errors": {
+        "UNAVAILABLE": 440
+      },
+      "check": {
+        "ok": true,
+        "keys": 10,
+        "explored": 352111,
+        "ms": 2166.130041999997,
+        "violations": []
+      }
+    },
+    {
+      "scenario": "atomic, partitions + clock skew",
+      "mode": "atomic",
+      "r": 2,
+      "w": 2,
+      "faults": [
+        "partition {n1} | rest at 700 ms",
+        "heal at 2719 ms",
+        "partition {n2} | rest at 3419 ms",
+        "heal at 5433 ms",
+        "partition {n3} | rest at 6132 ms",
+        "heal at 8155 ms",
+        "partition {n1} | rest at 8854 ms",
+        "heal at 10873 ms"
+      ],
+      "ops": 273244,
+      "ok": 272862,
+      "unknownWrites": 189,
+      "errors": {
+        "UNAVAILABLE": 382
+      },
+      "check": {
+        "ok": true,
+        "keys": 10,
+        "explored": 315215,
+        "ms": 1790.7054999999964,
+        "violations": []
+      }
+    },
+    {
+      "scenario": "fast R=W=2, no faults",
+      "mode": "fast",
+      "r": 2,
+      "w": 2,
+      "faults": [],
+      "ops": 321566,
+      "ok": 321566,
+      "unknownWrites": 0,
+      "errors": {},
+      "check": {
+        "ok": true,
+        "keys": 10,
+        "explored": 350534,
+        "ms": 2620.539665999997,
+        "violations": []
+      }
+    },
+    {
+      "scenario": "fast R=W=2, clock skew",
+      "mode": "fast",
+      "r": 2,
+      "w": 2,
+      "faults": [],
+      "ops": 374291,
+      "ok": 374291,
+      "unknownWrites": 0,
+      "errors": {},
+      "check": {
+        "ok": false,
+        "keys": 10,
+        "explored": 372647,
+        "ms": 2387.8112919999985,
+        "violations": [
+          {
+            "key": "d:1",
+            "ops": 38566,
+            "undecided": false,
+            "witness": [
+              {
+                "id": 615,
+                "client": 4,
+                "key": "d:1",
+                "kind": "del",
+                "value": null,
+                "invoke": 31.720541999995476,
+                "complete": 32.01075000000128,
+                "status": "ok",
+                "node": "n3"
+              },
+              {
+                "id": 616,
+                "client": 1,
+                "key": "d:1",
+                "kind": "get",
+                "value": "c2-36",
+                "invoke": 31.751083999988623,
+                "complete": 32.019916999997804,
+                "status": "ok",
+                "node": "n1"
+              },
+              {
+                "id": 617,
+                "client": 5,
+                "key": "d:1",
+                "kind": "put",
+                "value": "c5-53",
+                "invoke": 31.815791999993962,
+                "complete": 32.05412499999511,
+                "status": "ok",
+                "node": "n3"
+              }
+            ]
+          },
+          {
+            "key": "d:9",
+            "ops": 38440,
+            "undecided": false,
+            "witness": [
+              {
+                "id": 127,
+                "client": 0,
+                "key": "d:9",
+                "kind": "get",
+                "value": "c3-11",
+                "invoke": 8.063416999997571,
+                "complete": 8.320874999990338,
+                "status": "ok",
+                "node": "n1"
+              }
+            ]
+          },
+          {
+            "key": "d:8",
+            "ops": 37176,
+            "undecided": false,
+            "witness": [
+              {
+                "id": 234,
+                "client": 2,
+                "key": "d:8",
+                "kind": "get",
+                "value": "c1-21",
+                "invoke": 13.664749999996275,
+                "complete": 13.979749999998603,
+                "status": "ok",
+                "node": "n2"
+              },
+              {
+                "id": 237,
+                "client": 1,
+                "key": "d:8",
+                "kind": "del",
+                "value": null,
+                "invoke": 13.915041999993264,
+                "complete": 14.24725000000035,
+                "status": "ok",
+                "node": "n1"
+              },
+              {
+                "id": 239,
+                "client": 4,
+                "key": "d:8",
+                "kind": "get",
+                "value": "c1-21",
+                "invoke": 13.957374999998137,
+                "complete": 14.230666999996174,
+                "status": "ok",
+                "node": "n3"
+              },
+              {
+                "id": 241,
+                "client": 5,
+                "key": "d:8",
+                "kind": "get",
+                "value": "c1-21",
+                "invoke": 14.015999999988708,
+                "complete": 14.238375000000815,
+                "status": "ok",
+                "node": "n3"
+              },
+              {
+                "id": 243,
+                "client": 2,
+                "key": "d:8",
+                "kind": "put",
+                "value": "c2-13",
+                "invoke": 14.208499999993364,
+                "complete": 14.594333999993978,
+                "status": "ok",
+                "node": "n2"
+              }
+            ]
+          },
+          {
+            "key": "d:7",
+            "ops": 36819,
+            "undecided": false,
+            "witness": [
+              {
+                "id": 380,
+                "client": 1,
+                "key": "d:7",
+                "kind": "get",
+                "value": "c3-30",
+                "invoke": 21.795666999998502,
+                "complete": 21.998666999992565,
+                "status": "ok",
+                "node": "n1"
+              },
+              {
+                "id": 385,
+                "client": 4,
+                "key": "d:7",
+                "kind": "get",
+                "value": "c3-30",
+                "invoke": 21.99099999999453,
+                "complete": 22.24749999999767,
+                "status": "ok",
+                "node": "n3"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "fast R=W=1, partitions",
+      "mode": "fast",
+      "r": 1,
+      "w": 1,
+      "faults": [
+        "partition {n1} | rest at 700 ms",
+        "heal at 2735 ms",
+        "partition {n2} | rest at 3434 ms",
+        "heal at 5485 ms",
+        "partition {n3} | rest at 6185 ms",
+        "heal at 8226 ms",
+        "partition {n1} | rest at 8927 ms",
+        "heal at 10967 ms"
+      ],
+      "ops": 567695,
+      "ok": 567695,
+      "unknownWrites": 0,
+      "errors": {},
+      "check": {
+        "ok": false,
+        "keys": 10,
+        "explored": 4751,
+        "ms": 233.91474999999627,
+        "violations": [
+          {
+            "key": "d:5",
+            "ops": 53804,
+            "undecided": false,
+            "witness": [
+              {
+                "id": 12,
+                "client": 5,
+                "key": "d:5",
+                "kind": "put",
+                "value": "c5-1",
+                "invoke": 6.620666999995592,
+                "complete": 8.265499999994063,
+                "status": "ok",
+                "node": "n3"
+              },
+              {
+                "id": 13,
+                "client": 4,
+                "key": "d:5",
+                "kind": "get",
+                "value": null,
+                "invoke": 6.838292000000365,
+                "complete": 7.78574999999546,
+                "status": "ok",
+                "node": "n3"
+              }
+            ]
+          },
+          {
+            "key": "d:1",
+            "ops": 58490,
+            "undecided": false,
+            "witness": [
+              {
+                "id": 44,
+                "client": 1,
+                "key": "d:1",
+                "kind": "put",
+                "value": "c1-4",
+                "invoke": 11.974166999993031,
+                "complete": 17.051999999996042,
+                "status": "ok",
+                "node": "n1"
+              },
+              {
+                "id": 48,
+                "client": 5,
+                "key": "d:1",
+                "kind": "get",
+                "value": "c1-0",
+                "invoke": 12.589291999989655,
+                "complete": 12.88558399998874,
+                "status": "ok",
+                "node": "n3"
+              },
+              {
+                "id": 51,
+                "client": 2,
+                "key": "d:1",
+                "kind": "put",
+                "value": "c2-5",
+                "invoke": 12.813999999998487,
+                "complete": 16.721208999995724,
+                "status": "ok",
+                "node": "n2"
+              }
+            ]
+          },
+          {
+            "key": "d:2",
+            "ops": 57718,
+            "undecided": false,
+            "witness": [
+              {
+                "id": 299,
+                "client": 1,
+                "key": "d:2",
+                "kind": "put",
+                "value": "c1-24",
+                "invoke": 37.474499999996624,
+                "complete": 37.67966699998942,
+                "status": "ok",
+                "node": "n1"
+              },
+              {
+                "id": 300,
+                "client": 2,
+                "key": "d:2",
+                "kind": "get",
+                "value": null,
+                "invoke": 37.528249999988475,
+                "complete": 37.89254200000141,
+                "status": "ok",
+                "node": "n2"
+              },
+              {
+                "id": 307,
+                "client": 5,
+                "key": "d:2",
+                "kind": "put",
+                "value": "c5-22",
+                "invoke": 37.85445899999468,
+                "complete": 38.07166699999652,
+                "status": "ok",
+                "node": "n3"
+              }
+            ]
+          },
+          {
+            "key": "d:0",
+            "ops": 58586,
+            "undecided": false,
+            "witness": [
+              {
+                "id": 224,
+                "client": 2,
+                "key": "d:0",
+                "kind": "put",
+                "value": "c2-15",
+                "invoke": 33.481374999988475,
+                "complete": 34.01445899999817,
+                "status": "ok",
+                "node": "n2"
+              },
+              {
+                "id": 225,
+                "client": 4,
+                "key": "d:0",
+                "kind": "put",
+                "value": "c4-20",
+                "invoke": 33.50533400000131,
+                "complete": 33.97254199998861,
+                "status": "ok",
+                "node": "n3"
+              },
+              {
+                "id": 227,
+                "client": 1,
+                "key": "d:0",
+                "kind": "get",
+                "value": "c0-18",
+                "invoke": 33.63570899999468,
+                "complete": 33.871666999999434,
+                "status": "ok",
+                "node": "n1"
+              }
+            ]
+          },
+          {
+            "key": "d:9",
+            "ops": 58269,
+            "undecided": false,
+            "witness": [
+              {
+                "id": 144,
+                "client": 4,
+                "key": "d:9",
+                "kind": "put",
+                "value": "c4-14",
+                "invoke": 27.39129200000025,
+                "complete": 27.710458999994444,
+                "status": "ok",
+                "node": "n3"
+              },
+              {
+                "id": 147,
+                "client": 2,
+                "key": "d:9",
+                "kind": "get",
+                "value": "c0-8",
+                "invoke": 27.587541999993846,
+                "complete": 27.873333999988972,
+                "status": "ok",
+                "node": "n2"
+              }
+            ]
+          },
+          {
+            "key": "d:8",
+            "ops": 56399,
+            "undecided": false,
+            "witness": [
+              {
+                "id": 57,
+                "client": 5,
+                "key": "d:8",
+                "kind": "put",
+                "value": "c5-4",
+                "invoke": 16.973833999989438,
+                "complete": 17.526708999997936,
+                "status": "ok",
+                "node": "n3"
+              },
+              {
+                "id": 59,
+                "client": 3,
+                "key": "d:8",
+                "kind": "get",
+                "value": "c1-3",
+                "invoke": 17.030624999999418,
+                "complete": 17.48187499999767,
+                "status": "ok",
+                "node": "n2"
+              }
+            ]
+          },
+          {
+            "key": "d:4",
+            "ops": 58583,
+            "undecided": false,
+            "witness": [
+              {
+                "id": 78,
+                "client": 1,
+                "key": "d:4",
+                "kind": "put",
+                "value": "c1-8",
+                "invoke": 18.7195839999913,
+                "complete": 19.211499999990338,
+                "status": "ok",
+                "node": "n1"
+              },
+              {
+                "id": 80,
+                "client": 2,
+                "key": "d:4",
+                "kind": "get",
+                "value": "c4-5",
+                "invoke": 18.898374999989755,
+                "complete": 19.29283399999258,
+                "status": "ok",
+                "node": "n2"
+              },
+              {
+                "id": 82,
+                "client": 3,
+                "key": "d:4",
+                "kind": "del",
+                "value": null,
+                "invoke": 18.976874999993015,
+                "complete": 19.4728749999922,
+                "status": "ok",
+                "node": "n2"
+              }
+            ]
+          },
+          {
+            "key": "d:7",
+            "ops": 55857,
+            "undecided": false,
+            "witness": [
+              {
+                "id": 58,
+                "client": 0,
+                "key": "d:7",
+                "kind": "put",
+                "value": "c0-3",
+                "invoke": 17.008124999993015,
+                "complete": 17.549208999989787,
+                "status": "ok",
+                "node": "n1"
+              },
+              {
+                "id": 61,
+                "client": 2,
+                "key": "d:7",
+                "kind": "get",
+                "value": "c4-3",
+                "invoke": 17.129667000001064,
+                "complete": 17.350041999990935,
+                "status": "ok",
+                "node": "n2"
+              }
+            ]
+          },
+          {
+            "key": "d:6",
+            "ops": 54787,
+            "undecided": false,
+            "witness": [
+              {
+                "id": 219,
+                "client": 1,
+                "key": "d:6",
+                "kind": "put",
+                "value": "c1-20",
+                "invoke": 33.28991700000188,
+                "complete": 33.63495900000271,
+                "status": "ok",
+                "node": "n1"
+              },
+              {
+                "id": 223,
+                "client": 5,
+                "key": "d:6",
+                "kind": "get",
+                "value": "c2-13",
+                "invoke": 33.43695899999875,
+                "complete": 33.713999999992666,
+                "status": "ok",
+                "node": "n3"
+              }
+            ]
+          },
+          {
+            "key": "d:3",
+            "ops": 55202,
+            "undecided": false,
+            "witness": [
+              {
+                "id": 31,
+                "client": 2,
+                "key": "d:3",
+                "kind": "put",
+                "value": "c2-3",
+                "invoke": 10.260708999994677,
+                "complete": 10.753791999988607,
+                "status": "ok",
+                "node": "n2"
+              },
+              {
+                "id": 32,
+                "client": 5,
+                "key": "d:3",
+                "kind": "get",
+                "value": "c2-2",
+                "invoke": 10.323999999993248,
+                "complete": 11.092416999992565,
+                "status": "ok",
+                "node": "n3"
+              },
+              {
+                "id": 33,
+                "client": 3,
+                "key": "d:3",
+                "kind": "put",
+                "value": "c3-4",
+                "invoke": 10.419834000000264,
+                "complete": 11.160917000001064,
+                "status": "ok",
+                "node": "n2"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

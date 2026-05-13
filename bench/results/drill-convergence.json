@@ -1,0 +1,149 @@
+{
+  "machine": {
+    "cpu": "Apple M5",
+    "cores": 10,
+    "memGB": 16,
+    "os": "Darwin 27.0.0",
+    "node": "v26.12.1",
+    "loadavg": [
+      2.92,
+      3.62,
+      5.14
+    ],
+    "date": "2026-12-16T05:11:52.557Z"
+  },
+  "runs": [
+    {
+      "hints": true,
+      "downMs": 1000,
+      "writesWhileDown": 331,
+      "errors": 0,
+      "hintsStored": 339,
+      "startMs": 156,
+      "convergedMs": 55,
+      "repairMs": 0,
+      "digests": {
+        "n1": {
+          "ok": true,
+          "digest": "1eb102b1af266e4d",
+          "count": 571,
+          "live": 571,
+          "id": 1
+        },
+        "n2": {
+          "ok": true,
+          "digest": "1eb102b1af266e4d",
+          "count": 571,
+          "live": 571,
+          "id": 1
+        },
+        "n3": {
+          "ok": true,
+          "digest": "1eb102b1af266e4d",
+          "count": 571,
+          "live": 571,
+          "id": 1
+        }
+      }
+    },
+    {
+      "hints": true,
+      "downMs": 5000,
+      "writesWhileDown": 1744,
+      "errors": 0,
+      "hintsStored": 1756,
+      "startMs": 155,
+      "convergedMs": 116,
+      "repairMs": 0,
+      "digests": {
+        "n1": {
+          "ok": true,
+          "digest": "f148e48b6e0fd3c9",
+          "count": 1965,
+          "live": 1965,
+          "id": 1
+        },
+        "n2": {
+          "ok": true,
+          "digest": "f148e48b6e0fd3c9",
+          "count": 1965,
+          "live": 1965,
+          "id": 1
+        },
+        "n3": {
+          "ok": true,
+          "digest": "f148e48b6e0fd3c9",
+          "count": 1965,
+          "live": 1965,
+          "id": 1
+        }
+      }
+    },
+    {
+      "hints": true,
+      "downMs": 15000,
+      "writesWhileDown": 5590,
+      "errors": 0,
+      "hintsStored": 5600,
+      "startMs": 155,
+      "convergedMs": 182,
+      "repairMs": 0,
+      "digests": {
+        "n1": {
+          "ok": true,
+          "digest": "3667233a2617e6ea",
+          "count": 5816,
+          "live": 5816,
+          "id": 1
+        },
+        "n2": {
+          "ok": true,
+          "digest": "3667233a2617e6ea",
+          "count": 5816,
+          "live": 5816,
+          "id": 1
+        },
+        "n3": {
+          "ok": true,
+          "digest": "3667233a2617e6ea",
+          "count": 5816,
+          "live": 5816,
+          "id": 1
+        }
+      }
+    },
+    {
+      "hints": false,
+      "downMs": 5000,
+      "writesWhileDown": 2608,
+      "errors": 0,
+      "hintsStored": 0,
+      "startMs": 156,
+      "convergedMs": 3,
+      "repairMs": 71,
+      "digests": {
+        "n1": {
+          "ok": true,
+          "digest": "8cd1f0efeebb0f2b",
+          "count": 2825,
+          "live": 2825,
+          "id": 1
+        },
+        "n2": {
+          "ok": true,
+          "digest": "8cd1f0efeebb0f2b",
+          "count": 2825,
+          "live": 2825,
+          "id": 1
+        },
+        "n3": {
+          "ok": true,
+          "digest": "8cd1f0efeebb0f2b",
+          "count": 2825,
+          "live": 2825,
+          "id": 1
+        }
+      }
+    }
+  ]
+}
