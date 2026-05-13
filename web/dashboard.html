@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pebble dashboard</title>
+<meta name="description" content="Live view of a local Pebble cluster: the ring, node health, storage, hints and request latencies.">
+<meta name="theme-color" content="#f5f3ee">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar"><div class="wrap">
+  <a class="logo" href="/"><i aria-hidden="true"></i>Pebble</a>
+  <nav aria-label="Main"><a href="/dashboard" aria-current="page">Dashboard</a><a href="/docs">Docs</a><a href="/benchmarks">Benchmarks</a></nav>
+</div></header>
+<main id="main" class="wrap dash">
+  <div class="dash-head">
+    <div><p class="eyebrow">Live, refreshed every second</p><h1>Cluster</h1></div>
+    <span class="pill" id="summary"><span class="dot"></span> connecting</span>
+  </div>
+  <div class="dash-grid">
+    <div style="display:grid;gap:20px">
+      <section class="panel" aria-labelledby="ring-h">
+        <h2 id="ring-h">Ring</h2>
+        <svg id="ring" class="ring-svg" viewBox="-110 -110 220 220" role="img" aria-label="The hash ring: each coloured arc belongs to the node that is first in the preference list for keys in it"></svg>
+        <div class="legend" id="legend"></div>
+        <p id="ring-meta" class="mono" style="color:var(--muted);margin:14px 0 0;font-size:13px"></p>
+      </section>
+      <section class="panel" aria-labelledby="loc-h">
+        <h2 id="loc-h">Where does a key live</h2>
+        <form class="locator" id="loc-form">
+          <input id="loc-key" name="key" value="user:7" aria-label="Key" autocomplete="off" spellcheck="false">
+          <button class="btn primary" type="submit">Locate key</button>
+        </form>
+        <div class="loc-out" id="loc-out"></div>
+      </section>
+    </div>
+    <section aria-labelledby="nodes-h">
+      <h2 id="nodes-h" class="sr" style="position:absolute;left:-9999px">Nodes</h2>
+      <div class="nodes" id="nodes"><p class="empty">Waiting for the first status.</p></div>
+    </section>
+  </div>
+</main>
+<footer class="footer"><div class="wrap"><span>Read-only. Binds to 127.0.0.1. Start a cluster with <code>npm run demo</code>.</span><span><a href="/docs">Read the docs</a></span></div></footer>
+<script type="module">
+const COLORS = ['#0b6b63', '#c2410c', '#1d4ed8', '#a16207', '#be185d', '#4d7c0f', '#0e7490', '#7c2d12'];
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const fmtB = (n) => (n >= 1048576 ? (n / 1048576).toFixed(1) + ' MB' : (n / 1024).toFixed(0) + ' KB');
+let Ring, TOKEN_SPACE, keyToken, ring = null, ringKey = '';
+
+async function load() {
+  const m = await import('/src/ring/ring.ts');
+  Ring = m.Ring; TOKEN_SPACE = m.TOKEN_SPACE; keyToken = m.keyToken;
+}
+const color = (ids, id) => COLORS[ids.indexOf(id) % COLORS.length];
+
+function drawRing(cfg) {
+  const key = JSON.stringify(cfg);
+  if (key === ringKey) return;
+  ringKey = key;
+  ring = new Ring(cfg);
+  const ids = cfg.nodes.map((n) => n.id);
+  const arcs = ring.arcs();
+  const pt = (t, r) => { const a = (t / TOKEN_SPACE) * 2 * Math.PI - Math.PI / 2; return [Math.cos(a) * r, Math.sin(a) * r]; };
+  let svg = '';
+  for (const a of arcs) {
+    let s = a.start, e = a.end; if (e < s) e += TOKEN_SPACE;
+    const [x1, y1] = pt(s, 92), [x2, y2] = pt(e, 92);
+    const large = (e - s) / TOKEN_SPACE > 0.5 ? 1 : 0;
+    svg += `<path d="M${x1.toFixed(2)} ${y1.toFixed(2)} A92 92 0 ${large} 1 ${x2.toFixed(2)} ${y2.toFixed(2)}" fill="none" stroke="${color(ids, a.nodes[0])}" stroke-width="16"/>`;
+  }
+  svg += `<g id="keymark"></g><text x="0" y="-4" text-anchor="middle" font-size="11" font-family="monospace" fill="currentColor">epoch ${cfg.epoch}</text><text x="0" y="12" text-anchor="middle" font-size="10" font-family="monospace" fill="#5b6468">N=${cfg.n} R=${cfg.r} W=${cfg.w}</text>`;
+  $('ring').innerHTML = svg;
+  const own = ring.ownership();
+  $('legend').innerHTML = ids.map((id) => `<span><i style="background:${color(ids, id)}"></i>${esc(id)} ${(own.get(id) * 100).toFixed(1)}% of keys</span>`).join('');
+  $('ring-meta').textContent = `${cfg.vnodes} virtual nodes per node, ${ring.tokens.length} arcs; arc colour = first replica for keys in it`;
+  locate();
+}
+
+function renderNodes(data) {
+  const up = data.nodes.filter((n) => n.up).length;
+  $('summary').innerHTML = `<span class="dot ${up === data.nodes.length ? 'up' : 'down'}"></span> ${up} of ${data.nodes.length} nodes up${data.ring ? ', ring epoch ' + data.ring.current.epoch + ' (' + data.ring.phase + ')' : ''}`;
+  $('nodes').innerHTML = data.nodes.map((n) => {
+    if (!n.up) return `<article class="node down"><h3><span class="dot down"></span>${esc(n.id)}</h3><p class="mono" style="font-size:13px;margin:10px 0 0">${esc(n.addr)}<br>not answering: ${esc(n.error)}</p></article>`;
+    const s = n.status, st = s.storage, ops = s.ops;
+    const peersDown = Object.entries(s.peers).filter(([, p]) => !p.up).map(([id]) => id);
+    const row = (k, v) => `<dt>${k}</dt><dd>${v}</dd>`;
+    return `<article class="node"><h3><span class="dot up"></span>${esc(n.id)}</h3><dl>
+      ${row('address', esc(n.addr))}${row('pid', s.pid)}${row('mode', esc(s.mode))}
+      ${row('records', (st.tableRecords + st.memtableKeys).toLocaleString('en-US'))}
+      ${row('tables', st.tables)}${row('memtable', fmtB(st.memtableBytes))}${row('WAL', fmtB(st.walBytes))}
+      ${row('hints pending', s.hints.total)}
+      ${row('get p50 / p99', `${ops.get?.p50 ?? 0} / ${ops.get?.p99 ?? 0} ms`)}
+      ${row('put p50 / p99', `${ops.put?.p50 ?? 0} / ${ops.put?.p99 ?? 0} ms`)}
+      ${row('sees down', peersDown.length ? esc(peersDown.join(', ')) : 'none')}
+    </dl></article>`;
+  }).join('');
+}
+
+async function poll() {
+  try {
+    const d = await (await fetch('/api/status')).json();
+    if (d.ring && Ring) drawRing(d.ring.current);
+    renderNodes(d);
+  } catch {
+    $('summary').innerHTML = '<span class="dot down"></span> dashboard server not reachable';
+  }
+}
+
+async function locate() {
+  if (!ring) return;
+  const key = $('loc-key').value;
+  const mine = ring.preferenceList(key);
+  const token = keyToken(key);
+  let theirs = null;
+  try {
+    const r = await (await fetch('/api/locate?key=' + encodeURIComponent(key))).json();
+    theirs = r.readList ?? null;
+  } catch { /* cluster unreachable */ }
+  const same = theirs && JSON.stringify(theirs) === JSON.stringify(mine);
+  $('loc-out').innerHTML = `token <b>${token}</b> (0x${token.toString(16).padStart(8, '0')})<br>this page computes: <b>${mine.map(esc).join(' → ')}</b><br>` +
+    (theirs ? `the cluster says: <b>${theirs.map(esc).join(' → ')}</b> <span class="${same ? 'match' : ''}">${same ? '(same)' : '(differs: ring is changing)'}</span>` : 'the cluster did not answer');
+  const g = $('keymark');
+  if (g) {
+    const a = (token / TOKEN_SPACE) * 2 * Math.PI - Math.PI / 2;
+    g.innerHTML = `<line x1="${Math.cos(a) * 78}" y1="${Math.sin(a) * 78}" x2="${Math.cos(a) * 104}" y2="${Math.sin(a) * 104}" stroke="#14181b" stroke-width="2.5"/><circle cx="${Math.cos(a) * 104}" cy="${Math.sin(a) * 104}" r="3.5" fill="#14181b"/>`;
+  }
+}
+$('loc-form').addEventListener('submit', (e) => { e.preventDefault(); locate(); });
+await load();
+await poll();
+setInterval(poll, 1000);
+</script>
+</body>
+</html>

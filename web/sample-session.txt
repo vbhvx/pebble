@@ -1,0 +1,15 @@
+$ pebble put user:7 Ada
+OK (version 1840535654411264@n1)
+$ pebble locate user:7
+token 3716204404 (0xdd80c774)
+preference list: n2 -> n1 -> n3
+$ pebble inspect user:7
+REPLICA  VALUE  VERSION
+n2       "Ada"  1840535654411264@n1
+n1       "Ada"  1840535654411264@n1
+n3       "Ada"  1840535654411264@n1
+$ kill -9 n3
+$ pebble put user:7 Grace
+OK (version 1840535656419328@n1)
+$ pebble put user:7 Hopper --w 3
+error (UNAVAILABLE): quorum not reached: needed 3 of [n2,n1,n3]; ok []; n3: UNAVAILABLE n3 is down
