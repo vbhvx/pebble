@@ -1,0 +1,39 @@
+{
+  "name": "pebble",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A distributed key-value store from scratch: LSM storage, consistent hashing, quorum replication, read repair, hinted handoff, rebalancing",
+  "type": "module",
+  "bin": {
+    "pebble": "bin/pebble.ts",
+    "pebble-node": "bin/pebble-node.ts",
+    "pebble-cluster": "bin/pebble-cluster.ts",
+    "pebble-bench": "bin/pebble-bench.ts",
+    "pebble-dashboard": "bin/pebble-dashboard.ts"
+  },
+  "scripts": {
+    "test": "node --test --test-concurrency=4 test/*.test.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "demo": "node bin/pebble-cluster.ts demo",
+    "cli": "node bin/pebble.ts",
+    "drill:crash": "node scripts/drill-crash.ts",
+    "drill:convergence": "node scripts/drill-convergence.ts",
+    "drill:partition": "node scripts/drill-partition.ts",
+    "drill:consistency": "node scripts/drill-consistency.ts",
+    "drill:rebalance": "node scripts/drill-rebalance.ts",
+    "drills": "npm run drill:crash && npm run drill:convergence && npm run drill:partition && npm run drill:consistency && npm run drill:rebalance",
+    "bench": "node bench/run.ts",
+    "bench:fsync": "node bench/fsync.ts",
+    "build:web": "node scripts/build-web.ts",
+    "web": "node scripts/build-web.ts && node bin/pebble-dashboard.ts",
+    "screenshots": "node scripts/screenshots.mjs"
+  },
+  "engines": {
+    "node": ">=23.6"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "typescript": "^5.9.3"
+  }
+}
